@@ -1,0 +1,22 @@
+{
+  "version": "1.2",
+  "approvedAt": "2026-12-01T08:46:15+09:00",
+  "variant": "한영 굵기 맞춤",
+  "primary": "#1B2A4A",
+  "suffix": "#A6B3C7",
+  "symbol": "C1 정제",
+  "files": {
+    "freepasserp-ko.svg": {
+      "sha256": "c472b04a9a0b70de86c5492d3b77f124a42d5f6d25940666bd1af179473e79b8",
+      "viewBox": "0 0 2112 358"
+    },
+    "freepasserp-en.svg": {
+      "sha256": "0467aba5b34706078d32495bd253dbf415500dbdd189d988117d7f820a40ef8c",
+      "viewBox": "0 0 2112 358"
+    },
+    "freepasserp-ko-en-stacked.svg": {
+      "sha256": "efd118b26da3ea28854736d13915482660a136b2cd2407fa7d8754794ef53b6e",
+      "viewBox": "0 0 2112 716"
+    }
+  }
+}
