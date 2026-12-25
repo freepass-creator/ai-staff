@@ -109,7 +109,7 @@ SLASH_TOP, SLASH_BOT = min(_ys), max(_ys)   # 두 막대를 합친 위·아래(�
 # 착한거래는 로고색, 서비스 이름은 바탕에 맞춘 다른 색(2026-12-25 대표 「전자계약 글씨는 색을 달리」). SUITE Heavy 워드마크 글자의 0.50배, 세로 가운데.
 SUB_RATIO = float(os.environ.get("CHAKHAN_SUB_RATIO", "0.50"))
 SUB_GAP = 0.34 * H     # 워드마크 → 서비스 이름
-CATEGORIES = {"ai-rentcar": "AI 장기렌터카", "sangsik": "상식 한 스푼", "econtract": "전자계약", "b2b": "B2B"}
+CATEGORIES = {"ai-rentcar": "AI 장기렌터카", "sangsik": "상식 한 스푼", "econtract": "전자계약", "b2b": "B2B", "self-proof": "자기증명", "debt-market": "채권마켓"}
 
 # 바탕별 색: (로고 = 글자·//, 서비스 이름 글씨). 로고는 한 색.
 LOGO_COLORS = (GREEN, GREEN_DARK, WHITE, INK)
