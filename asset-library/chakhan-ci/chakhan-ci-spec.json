@@ -57,7 +57,9 @@
     "ai-rentcar": "AI 장기렌터카",
     "sangsik": "상식 한 스푼",
     "econtract": "전자계약",
-    "b2b": "B2B"
+    "b2b": "B2B",
+    "self-proof": "자기증명",
+    "debt-market": "채권마켓"
   },
   "shorts": {
     "yellow": "#F6FD00",
