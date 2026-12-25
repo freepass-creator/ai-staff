@@ -161,6 +161,47 @@ def build(fill, sub=None, sub_fill=None, rule_fill=None, rule_opacity=1.0, spec=
     )
 
 
+# ── 전자계약 칩형(2026-12-25 대표 「전자계약 글씨는 색을 달리」 「가운데 세로줄이 어색하다」): 세로줄을 없애고 «전자계약»을 둥근 칩(윤곽)에 넣는다.
+# 착한거래는 로고색(초록), 칩 안 글씨·윤곽은 바탕에 맞춘 다른 색. 기존 `chakhan-ci-econtract-on-*.svg`(세로줄형)는 그대로 둔다.
+CHIP_COLORS = {  # 바탕: (로고, 칩 글씨, 칩 윤곽, 윤곽 투명도)
+    "on-light": (GREEN, "#063B2C", "#063B2C", 0.45),
+    "on-dark": (GREEN_DARK, WHITE, WHITE, 0.55),
+    "on-green": (WHITE, "#063B2C", "#063B2C", 0.55),
+}
+
+
+def build_chip(fill, sub, sub_fill, chip_fill, chip_opacity):
+    g, right_edge = slashes()
+    d, (bx, by), ww = wordmark()
+    wx = right_edge + WORD_GAP
+    baseline = -by
+    ssize = word_scale() * 0.50   # 칩 안 글씨는 세로줄형(0.62)보다 작게 — 윤곽과 숨 쉴 틈
+    sd, sb = outline(sub, ssize)
+    tw, th = sb[2] - sb[0], sb[3] - sb[1]
+    chip_h = 0.80 * H
+    padx = 0.30 * H
+    cx = wx + ww + 0.34 * H
+    chip_w = tw + 2 * padx
+    cy = H / 2
+    ty = cy - (sb[1] + sb[3]) / 2
+    sw = 0.05 * H
+    extra = (f'<rect x="{cx + sw / 2:.2f}" y="{cy - chip_h / 2 + sw / 2:.2f}" width="{chip_w - sw:.2f}" height="{chip_h - sw:.2f}" rx="{chip_h / 2:.2f}" '
+             f'fill="none" stroke="{chip_fill}" stroke-width="{sw:.2f}" opacity="{chip_opacity}"/>'
+             f'<path fill="{sub_fill}" transform="translate({cx + padx - sb[0]:.2f} {ty:.2f})" d="{sd}"/>')
+    total_w = cx + chip_w + 0.04 * H
+    pad = 0.08 * H
+    top, bot = min(0.0, SLASH_TOP), max(H, SLASH_BOT)
+    vb = (-pad, top - pad, total_w + 2 * pad, bot - top + 2 * pad)
+    label = f"착한거래 {sub}"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb[0]:.1f} {vb[1]:.1f} {vb[2]:.1f} {vb[3]:.1f}" '
+        f'width="{vb[2] * 2:.0f}" height="{vb[3] * 2:.0f}" role="img" aria-label="{label}">'
+        f'<title>{label}</title><g fill="{fill}">{g}</g>'
+        f'<path fill="{fill}" transform="translate({wx - bx:.2f} {-by:.2f})" d="{d}"/>'
+        f"{extra}</svg>\n"
+    )
+
+
 def symbol(bg_fill, slash_fill, radius=0.0):
     """정사각 심볼(// 만): 앱 아이콘·유튜브·카톡 프로필. 원형으로 잘려도 // 가 남게 가운데에 작게."""
     g, right = slashes()
@@ -332,6 +373,10 @@ if __name__ == "__main__":
             fn = f"chakhan-ci-{slug}-{bg}.svg"
             (OUT / fn).write_text(build(fill, name, cf, rf, ro), encoding="utf-8")
             print("wrote", fn)
+    for bg, (lf, tf, ch, co) in CHIP_COLORS.items():
+        fn = f"chakhan-ci-econtract-chip-{bg}.svg"
+        (OUT / fn).write_text(build_chip(lf, CATEGORIES["econtract"], tf, ch, co), encoding="utf-8")
+        print("wrote", fn)
     (OUT / "chakhan-ci-mono-black.svg").write_text(build(MONO), encoding="utf-8")
     print("wrote chakhan-ci-mono-black.svg")
     # 심볼(앱 아이콘·프로필): 기본은 초록 바탕에 흰 //
