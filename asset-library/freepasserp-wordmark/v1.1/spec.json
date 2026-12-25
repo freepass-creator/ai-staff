@@ -1,0 +1,59 @@
+{
+  "schema": "freepasserp-wordmark/1",
+  "revision": "v1.1",
+  "approvedDesignDate": "2026-11-29",
+  "nameKo": "프리패스이알피닷컴",
+  "nameEn": "freepasserp.com",
+  "palette": {
+    "front": "#1B2A4A",
+    "suffix": "#A6B3C7",
+    "background": "transparent",
+    "previewBackground": "#FFFFFF"
+  },
+  "assets": {
+    "en": {
+      "file": "freepasserp-en.svg",
+      "viewBox": [
+        0,
+        0,
+        2112,
+        358
+      ],
+      "outlineCount": 15,
+      "sha256": "b74bbda7ae94b2e9fb431bdb2e555c8e4f0f68ce854fc8956f8c9493daadc538"
+    },
+    "ko": {
+      "file": "freepasserp-ko.svg",
+      "viewBox": [
+        0,
+        0,
+        2112,
+        358
+      ],
+      "outlineCount": 20,
+      "sha256": "c5d7125f540de1fab3bf69ea48887a86a4b703cc2eae929e0adc840bea9a009c"
+    },
+    "stacked": {
+      "file": "freepasserp-ko-en-stacked.svg",
+      "viewBox": [
+        0,
+        0,
+        2112,
+        716
+      ],
+      "outlineCount": 35,
+      "sha256": "36822ce752da09d05fd21e82b5b447fcc52c4f9945970f3790949bc0f4155c4c"
+    }
+  },
+  "stackOrder": [
+    "ko",
+    "en"
+  ],
+  "constraints": {
+    "fontIndependent": true,
+    "uniformScaleOnly": true,
+    "keepPathsForColorOnlyEdits": true,
+    "darkBackgroundApproved": false,
+    "productionReplacement": false
+  }
+}

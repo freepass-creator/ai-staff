@@ -1,0 +1,22 @@
+{
+  "version": "1.3",
+  "approvedAt": "2026-12-01T20:15:04+09:00",
+  "variant": "한영 세부 윤곽 보정 최종",
+  "primary": "#1B2A4A",
+  "suffix": "#A6B3C7",
+  "symbol": "C1 정제",
+  "files": {
+    "freepasserp-ko.svg": {
+      "sha256": "6da1aa7b00ba000832b509867583b7d3e372645a8edb1b8bf7ba4f0b0f425d00",
+      "viewBox": "0 0 2112 358"
+    },
+    "freepasserp-en.svg": {
+      "sha256": "ade2d3815256b0f58c1c3d5acd09d0251f5230074c7f9b03a86bb5a7d5d526ac",
+      "viewBox": "0 0 2112 358"
+    },
+    "freepasserp-ko-en-stacked.svg": {
+      "sha256": "1a1e6d55f2996133800eb2962c5908e86b62af6a825b5558636c9f499b229e90",
+      "viewBox": "0 0 2112 716"
+    }
+  }
+}
