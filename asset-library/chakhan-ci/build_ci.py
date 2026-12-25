@@ -105,94 +105,47 @@ _ys = [p[1] for _, pts in _slash_polys() for p in pts]
 SLASH_TOP, SLASH_BOT = min(_ys), max(_ys)   # 두 막대를 합친 위·아래(둘째가 올라간 만큼 위가 높다)
 
 
-# ── 카테고리 락업: CI | 카테고리 이름 (AI 장기렌터카 = 서비스, 상식 한 스푼 = 마케팅 콘텐츠 시리즈 — 모두 착한거래 아래)
-# 카테고리 글씨는 CI와 같은 SUITE Heavy, 크기는 워드마크 글자의 0.62배(2026-11-18 대표 「보조 글씨 좀 더 커야」 0.47→0.62), 기준선은 워드마크와 같다.
-SUB_RATIO = float(os.environ.get("CHAKHAN_SUB_RATIO", "0.62"))
-SUB_GAP = 0.30 * H     # 워드마크 → 세로줄, 세로줄 → 카테고리
-RULE_W = 0.035 * H
-RULE_H = 0.70 * H      # 워드마크 잉크 상자 세로 가운데
-CATEGORIES = {"ai-rentcar": "AI 장기렌터카", "sangsik": "상식 한 스푼", "econtract": "전자계약"}
+# ── 카테고리 락업: CI 뒤에 서비스 이름을 «글자만» 붙인다. 세로줄·알약 칩 없음(2026-12-25 대표 「글자만으로 가자」「B2B부터 다 글자만」).
+# 착한거래는 로고색, 서비스 이름은 바탕에 맞춘 다른 색(2026-12-25 대표 「전자계약 글씨는 색을 달리」). SUITE Heavy 워드마크 글자의 0.50배, 세로 가운데.
+SUB_RATIO = float(os.environ.get("CHAKHAN_SUB_RATIO", "0.50"))
+SUB_GAP = 0.34 * H     # 워드마크 → 서비스 이름
+CATEGORIES = {"ai-rentcar": "AI 장기렌터카", "sangsik": "상식 한 스푼", "econtract": "전자계약", "b2b": "B2B"}
 
-# 바탕별 색: (로고 = 글자·//, 카테고리 글씨, 세로줄, 세로줄 투명도). 로고는 한 색.
+# 바탕별 색: (로고 = 글자·//, 서비스 이름 글씨). 로고는 한 색.
 LOGO_COLORS = (GREEN, GREEN_DARK, WHITE, INK)
 BACKGROUNDS = {
-    "on-light": (GREEN, GREEN, GREEN, 0.35),                # 흰·밝은 바탕: 착한 초록
-    "on-dark": (GREEN_DARK, GREEN_DARK, GREEN_DARK, 0.45),  # 검정·어두운 바탕: 검정 바탕용 초록
-    "on-green": (WHITE, WHITE, WHITE, 0.5),                 # 초록 바탕(반전): 전부 흰색
+    "on-light": (GREEN, "#063B2C"),       # 흰·밝은 바탕: 착한 초록 + 짙은 초록 글씨
+    "on-dark": (GREEN_DARK, WHITE),       # 검정·어두운 바탕: 검정 바탕용 초록 + 흰 글씨
+    "on-green": (WHITE, "#063B2C"),       # 초록 바탕(반전): 흰 로고 + 짙은 초록 글씨
 }
 MONO = INK                                                  # 한 색만 되는 곳(도장·각인·팩스·흑백 인쇄): 전부 검정
 
 
-def build(fill, sub=None, sub_fill=None, rule_fill=None, rule_opacity=1.0, spec=None):
+def build(fill, sub=None, sub_fill=None, spec=None):
     if fill not in LOGO_COLORS:
         raise ValueError(f"로고 색은 {LOGO_COLORS} 중 하나: {fill}")
     g, right_edge = slashes()
     d, (bx, by), ww = wordmark()
     wx = right_edge + WORD_GAP
     total_w = wx + ww + 0.04 * H
-    baseline = -by
     extra, label = "", "착한거래"
-    rx = wx + ww + SUB_GAP
-    sx = rx + RULE_W + SUB_GAP
+    sx = wx + ww + SUB_GAP
     ssize = word_scale() * SUB_RATIO
     if sub:
         sd, sb = outline(sub, ssize)
-        extra = (f'<rect x="{rx:.2f}" y="{(H - RULE_H) / 2:.2f}" width="{RULE_W:.2f}" height="{RULE_H:.2f}" fill="{rule_fill}"'
-                 + (f' opacity="{rule_opacity}"' if rule_opacity != 1 else "") + "/>"
-                 f'<path fill="{sub_fill}" transform="translate({sx - sb[0]:.2f} {baseline:.2f})" d="{sd}"/>')
+        ty = H / 2 - (sb[1] + sb[3]) / 2
+        extra = f'<path fill="{sub_fill}" transform="translate({sx - sb[0]:.2f} {ty:.2f})" d="{sd}"/>'
         total_w = sx + (sb[2] - sb[0]) + 0.04 * H
         label = f"착한거래 {sub}"
     pad = 0.08 * H
     top, bot = min(0.0, SLASH_TOP), max(H, SLASH_BOT)
     vb = (-pad, top - pad, total_w + 2 * pad, bot - top + 2 * pad)
-    if spec is not None:  # 영상·웹이 카테고리 글씨를 같은 자리에 직접 쓸 수 있게 기준값을 남긴다(SVG 단위)
+    if spec is not None:  # 영상·웹이 서비스 이름을 같은 자리에 직접 쓸 수 있게 기준값을 남긴다(SVG 단위)
         upm = _FONT["head"].unitsPerEm
         spec.update({
-            "viewBox": [round(v, 2) for v in vb], "baseline": round(baseline, 2), "wordmark_right": round(wx + ww, 2),
-            "rule": {"x": round(rx, 2), "y": round((H - RULE_H) / 2, 2), "w": round(RULE_W, 2), "h": round(RULE_H, 2)},
-            "sub_x": round(sx, 2), "sub_font_size": round(ssize * upm, 2), "sub_font": "SUITE Heavy (900)",
+            "viewBox": [round(v, 2) for v in vb], "baseline": round(-by, 2), "wordmark_right": round(wx + ww, 2),
+            "sub_x": round(sx, 2), "sub_center_y": round(H / 2, 2), "sub_font_size": round(ssize * upm, 2), "sub_font": "SUITE Heavy (900)",
         })
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb[0]:.1f} {vb[1]:.1f} {vb[2]:.1f} {vb[3]:.1f}" '
-        f'width="{vb[2] * 2:.0f}" height="{vb[3] * 2:.0f}" role="img" aria-label="{label}">'
-        f'<title>{label}</title><g fill="{fill}">{g}</g>'
-        f'<path fill="{fill}" transform="translate({wx - bx:.2f} {-by:.2f})" d="{d}"/>'
-        f"{extra}</svg>\n"
-    )
-
-
-# ── 전자계약 칩형(2026-12-25 대표 「전자계약 글씨는 색을 달리」 「가운데 세로줄이 어색하다」): 세로줄을 없애고 «전자계약»을 둥근 칩(윤곽)에 넣는다.
-# 착한거래는 로고색(초록), 칩 안 글씨·윤곽은 바탕에 맞춘 다른 색. 기존 `chakhan-ci-econtract-on-*.svg`(세로줄형)는 그대로 둔다.
-CHIP_COLORS = {  # 바탕: (로고, 칩 글씨, 칩 윤곽, 윤곽 투명도)
-    "on-light": (GREEN, "#063B2C", "#063B2C", 0.45),
-    "on-dark": (GREEN_DARK, WHITE, WHITE, 0.55),
-    "on-green": (WHITE, "#063B2C", "#063B2C", 0.55),
-}
-
-
-def build_chip(fill, sub, sub_fill, chip_fill, chip_opacity):
-    g, right_edge = slashes()
-    d, (bx, by), ww = wordmark()
-    wx = right_edge + WORD_GAP
-    baseline = -by
-    ssize = word_scale() * 0.50   # 칩 안 글씨는 세로줄형(0.62)보다 작게 — 윤곽과 숨 쉴 틈
-    sd, sb = outline(sub, ssize)
-    tw, th = sb[2] - sb[0], sb[3] - sb[1]
-    chip_h = 0.80 * H
-    padx = 0.30 * H
-    cx = wx + ww + 0.34 * H
-    chip_w = tw + 2 * padx
-    cy = H / 2
-    ty = cy - (sb[1] + sb[3]) / 2
-    sw = 0.05 * H
-    extra = (f'<rect x="{cx + sw / 2:.2f}" y="{cy - chip_h / 2 + sw / 2:.2f}" width="{chip_w - sw:.2f}" height="{chip_h - sw:.2f}" rx="{chip_h / 2:.2f}" '
-             f'fill="none" stroke="{chip_fill}" stroke-width="{sw:.2f}" opacity="{chip_opacity}"/>'
-             f'<path fill="{sub_fill}" transform="translate({cx + padx - sb[0]:.2f} {ty:.2f})" d="{sd}"/>')
-    total_w = cx + chip_w + 0.04 * H
-    pad = 0.08 * H
-    top, bot = min(0.0, SLASH_TOP), max(H, SLASH_BOT)
-    vb = (-pad, top - pad, total_w + 2 * pad, bot - top + 2 * pad)
-    label = f"착한거래 {sub}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb[0]:.1f} {vb[1]:.1f} {vb[2]:.1f} {vb[3]:.1f}" '
         f'width="{vb[2] * 2:.0f}" height="{vb[3] * 2:.0f}" role="img" aria-label="{label}">'
@@ -366,17 +319,13 @@ def construction():
 if __name__ == "__main__":
     import json
     OUT.mkdir(parents=True, exist_ok=True)
-    for bg, (fill, cf, rf, ro) in BACKGROUNDS.items():
+    for bg, (fill, cf) in BACKGROUNDS.items():
         (OUT / f"chakhan-ci-{bg}.svg").write_text(build(fill), encoding="utf-8")
         print("wrote", f"chakhan-ci-{bg}.svg")
         for slug, name in CATEGORIES.items():
             fn = f"chakhan-ci-{slug}-{bg}.svg"
-            (OUT / fn).write_text(build(fill, name, cf, rf, ro), encoding="utf-8")
+            (OUT / fn).write_text(build(fill, name, cf), encoding="utf-8")
             print("wrote", fn)
-    for bg, (lf, tf, ch, co) in CHIP_COLORS.items():
-        fn = f"chakhan-ci-econtract-chip-{bg}.svg"
-        (OUT / fn).write_text(build_chip(lf, CATEGORIES["econtract"], tf, ch, co), encoding="utf-8")
-        print("wrote", fn)
     (OUT / "chakhan-ci-mono-black.svg").write_text(build(MONO), encoding="utf-8")
     print("wrote chakhan-ci-mono-black.svg")
     # 심볼(앱 아이콘·프로필): 기본은 초록 바탕에 흰 //
@@ -399,12 +348,12 @@ if __name__ == "__main__":
             "colors": {"green": GREEN, "green_dark": GREEN_DARK, "ink": INK, "white": WHITE, "highlight_on_light": HL_LIGHT, "highlight_on_dark": HL_DARK},
             "rule": "one-colour logo (// and wordmark same colour): #009867 on light, #38CA91 on dark, white on green, black for one-colour print",
             "contrast": {"green_on_white": {"apca_lc": 63.9, "wcag": 3.69}, "green_dark_on_black": {"apca_lc": 61.6, "wcag": 9.39}},
-            "backgrounds": {bg: {"logo": v[0], "category": v[1], "rule": v[2], "rule_opacity": v[3]} for bg, v in BACKGROUNDS.items()},
+            "backgrounds": {bg: {"logo": v[0], "category": v[1]} for bg, v in BACKGROUNDS.items()},
             "clear_space": round(CLEAR, 2), "min_height_px": {"ci": 24, "lockup": 28, "symbol": 32},
             "slash": {"span": round(SLASH_SPAN / H, 3), "angle_deg": round(math.degrees(ANGLE), 1), "stroke": round(STROKE_W / H, 3),
                       "gap": round(GAP / H, 3), "word_gap": round(WORD_GAP / H, 3),
                       "lift": round(SLASH_LIFT / H, 3), "ends": "square-to-stroke"},
-            "category": {"ratio_to_wordmark": SUB_RATIO, "gap": round(SUB_GAP, 2), "rule_w": round(RULE_W, 2), "rule_h": round(RULE_H, 2)},
+            "category": {"ratio_to_wordmark": SUB_RATIO, "gap": round(SUB_GAP, 2)},
             "categories": CATEGORIES,
             "shorts": {"yellow": SHORTS_YELLOW, "sets": {k: {"slash": v[0], "text": v[1], "band": v[2], "band_mode": v[3], "background": v[4], "use": v[5]} for k, v in SHORTS.items()}},
             "freepass": {"note": "2026-11-18 확정 — 검정 글자 + 하늘 // #5B9FD4(어두운 바탕은 흰 글자), 한 색은 검정·흰색, 쇼츠는 형광 노랑 //", "files": [f"freepass-ci-{k}.svg" for k in FREEPASS]},

@@ -25,7 +25,7 @@
 
 ## 카테고리 `CI | 카테고리`
 
-`chakhan-ci-<ai-rentcar|sangsik|econtract>-on-<light|dark|green>.svg`. AI 장기렌터카(서비스), 상식 한 스푼(마케팅 콘텐츠), 전자계약(서비스, 2026-11-18 대표 「착한거래 | 전자계약」) 모두 착한거래 아래. SUITE Heavy 0.62배(2026-11-18 대표 「보조 글씨 좀 더 커야」, 0.47→0.62), 기준선 맞춤, 로고와 같은 한 색. 새 카테고리는 `build_ci.py`의 `CATEGORIES`에 더한다.
+`chakhan-ci-<ai-rentcar|sangsik|econtract|b2b>-on-<light|dark|green>.svg`. 착한거래 뒤에 서비스 이름을 **글자만** 붙인다 — 세로줄·알약 칩을 쓰지 않는다(2026-12-25 대표 「글자만으로 가자」, 「B2B부터 다 글자만」). 로고는 착한거래 색, 서비스 이름은 흰 바탕에서 짙은 초록 `#063B2C`·어두운 바탕에서 흰색. SUITE Heavy 0.50배, 간격 0.34H, 세로 가운데. 새 서비스는 `build_ci.py`의 `CATEGORIES`에 더한다.
 
 ## 심볼 · 확인 표시 효과
 
