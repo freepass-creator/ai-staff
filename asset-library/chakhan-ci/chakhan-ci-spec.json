@@ -9,12 +9,7 @@
     "highlight_on_light": "#B5F1D2",
     "highlight_on_dark": "#075539"
   },
-  "rule": {
-    "x": 515.6,
-    "y": 15.0,
-    "w": 3.5,
-    "h": 70.0
-  },
+  "rule": "one-colour logo (// and wordmark same colour): #009867 on light, #38CA91 on dark, white on green, black for one-colour print",
   "contrast": {
     "green_on_white": {
       "apca_lc": 63.9,
@@ -28,21 +23,15 @@
   "backgrounds": {
     "on-light": {
       "logo": "#009867",
-      "category": "#009867",
-      "rule": "#009867",
-      "rule_opacity": 0.35
+      "category": "#063B2C"
     },
     "on-dark": {
       "logo": "#38CA91",
-      "category": "#38CA91",
-      "rule": "#38CA91",
-      "rule_opacity": 0.45
+      "category": "#FFFFFF"
     },
     "on-green": {
       "logo": "#FFFFFF",
-      "category": "#FFFFFF",
-      "rule": "#FFFFFF",
-      "rule_opacity": 0.5
+      "category": "#063B2C"
     }
   },
   "clear_space": 50.0,
@@ -61,15 +50,14 @@
     "ends": "square-to-stroke"
   },
   "category": {
-    "ratio_to_wordmark": 0.62,
-    "gap": 30.0,
-    "rule_w": 3.5,
-    "rule_h": 70.0
+    "ratio_to_wordmark": 0.5,
+    "gap": 34.0
   },
   "categories": {
     "ai-rentcar": "AI 장기렌터카",
     "sangsik": "상식 한 스푼",
-    "econtract": "전자계약"
+    "econtract": "전자계약",
+    "b2b": "B2B"
   },
   "shorts": {
     "yellow": "#F6FD00",
@@ -197,7 +185,8 @@
   ],
   "baseline": 90.01,
   "wordmark_right": 485.6,
-  "sub_x": 549.1,
-  "sub_font_size": 68.06,
+  "sub_x": 519.6,
+  "sub_center_y": 50.0,
+  "sub_font_size": 54.88,
   "sub_font": "SUITE Heavy (900)"
 }

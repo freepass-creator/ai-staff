@@ -67,8 +67,8 @@ code{font-family:Consolas,'Pretendard',monospace;font-size:12px;background:#fff;
 <tr><td>여백</td><td>로고 잉크 상자 둘레 0.5H 안에는 아무것도 두지 않는다</td></tr>
 <tr><td>최소 크기(화면)</td><td>기본형 높이 24px · 카테고리형 28px · 심볼 32px. 그보다 작으면 심볼만 쓴다</td></tr></table>
 
-<h2>4. 카테고리 <small>CI | 카테고리</small></h2>
-<p>착한거래 아래의 서비스(AI 장기렌터카)와 마케팅 콘텐츠 시리즈(상식 한 스푼 …)는 CI 오른쪽에 세로줄을 두고 쓴다.</p>
+<h2>4. 카테고리 <small>CI 뒤에 이름 글자만</small></h2>
+<p>착한거래 아래의 서비스(AI 장기렌터카·전자계약·B2B)와 마케팅 콘텐츠 시리즈(상식 한 스푼 …)는 CI 오른쪽에 이름을 <b>글자만</b> 붙인다. 세로줄·알약 칩은 쓰지 않는다(2026-12-25 대표).</p>
 <div class="g3">
   <div class="card w"><img src="chakhan-ci-ai-rentcar-on-light.svg" alt=""><span>ai-rentcar-on-light</span></div>
   <div class="card k"><img src="chakhan-ci-ai-rentcar-on-dark.svg" alt=""><span>ai-rentcar-on-dark</span></div>
@@ -79,9 +79,11 @@ code{font-family:Consolas,'Pretendard',monospace;font-size:12px;background:#fff;
   <div class="card w"><img src="chakhan-ci-econtract-on-light.svg" alt=""><span>econtract-on-light</span></div>
   <div class="card k"><img src="chakhan-ci-econtract-on-dark.svg" alt=""><span>econtract-on-dark</span></div>
   <div class="card gr"><img src="chakhan-ci-econtract-on-green.svg" alt=""><span>econtract-on-green</span></div>
+  <div class="card w"><img src="chakhan-ci-b2b-on-light.svg" alt=""><span>b2b-on-light</span></div>
+  <div class="card k"><img src="chakhan-ci-b2b-on-dark.svg" alt=""><span>b2b-on-dark</span></div>
+  <div class="card gr"><img src="chakhan-ci-b2b-on-green.svg" alt=""><span>b2b-on-green</span></div>
 </div>
-<ul><li>카테고리도 로고와 같은 한 색. 글꼴은 SUITE Heavy, 크기는 「착한거래」 글자의 0.62배, 바닥선(기준선)을 맞춘다.</li>
-<li>워드마크 → 세로줄 → 카테고리 간격은 각 0.30H. 세로줄은 굵기 0.035H · 길이 0.70H, 로고색 35~50%.</li>
+<ul><li>워드마크 → 서비스 이름 간격 0.34H, 글자 크기 0.50배, 세로 가운데. 색은 흰 바탕에서 짙은 초록 #063B2C, 어두운 바탕에서 흰색.</li>
 <li>새 카테고리는 <code>build_ci.py</code>의 <code>CATEGORIES</code>에 더해 다시 만든다. 영상·웹에서 직접 쓸 때는 <code>chakhan-ci-spec.json</code>의 위치·크기·색을 따른다.</li></ul>
 
 <h2>5. 심볼 <small>chakhan-symbol-*.svg</small></h2>
